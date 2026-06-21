@@ -1,17 +1,24 @@
-# healthai_app
+# 🏥 HealthRisk AI (Klinik Risk Analizi)
 
-A new Flutter project.
+Bu proje, **EFC304 Mobil Uygulama Tasarımı ve Geliştirme** dersi final projesi gereksinimlerine ve katı yazılım mimarisi kurallarına (SOLID) uygun olarak geliştirilmiş, üretim kalitesinde (production-ready) bir Flutter mobil uygulamasıdır. 
 
-## Getting Started
+Uygulama, bireylerin karmaşık laboratuvar sonuçlarını ve fizyolojik parametrelerini kullanarak kişiselleştirilmiş tıbbi risk öngörüleri sunmayı, bu verileri çevrimdışı (offline) olarak güvenle saklamayı ve zamana bağlı değişimleri grafiklerle takip etmeyi amaçlamaktadır.
 
-This project is a starting point for a Flutter application.
+## 🏗️ Katmanlı Mimari ve Klasör Yapısı (Layered Architecture)
 
-A few resources to get you started if this is your first Flutter project:
+Proje, bağımlılıkları minimuma indirmek (loose coupling) ve sürdürülebilirlik sağlamak adına kesin sınırlarla ayrılmış Katmanlı Mimari yapısı üzerine kurulmuştur.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+lib/
+├── data/                  # 1. VERİ KATMANI (DATA LAYER)
+│   ├── database/          # SQLite veritabanı kurulumu (DatabaseHelper)
+│   ├── models/            # Veri modelleri (AnalysisResult, UserProfile vb.)
+│   ├── dao/               # SQL erişim sınıfları (HistoryDao vb.)
+│   └── repositories/      # UI'a veri sağlayan soyutlama (HistoryRepository)
+│
+├── domain/                # 2. İŞ MANTIĞI KATMANI (DOMAIN LAYER)
+│   └── logic/             # Risk formülleri, AI filtresi (RiskCalculator)
+│
+└── presentation/          # 3. SUNUM KATMANI (PRESENTATION LAYER)
+    ├── widgets/           # Tekrar kullanılabilir UI (ResultCard, AppDrawer)
+    └── screens/           # Uygulama modülleri (Cardiology, Diabetes, Stats vb.)
