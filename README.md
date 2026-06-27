@@ -1,4 +1,4 @@
-# 🏥 HealthRisk AI (Klinik Risk Analizi)
+# 🏥 Health AI (Klinik Risk Analizi)
 
 Bu proje, **EFC304 Mobil Uygulama Tasarımı ve Geliştirme** dersi final projesi gereksinimlerine ve katı yazılım mimarisi kurallarına (SOLID) uygun olarak geliştirilmiş, üretim kalitesinde (production-ready) bir Flutter mobil uygulamasıdır. 
 
